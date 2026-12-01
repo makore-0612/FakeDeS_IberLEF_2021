@@ -10,7 +10,7 @@ Notebook: `01-analisis_exploratorio.ipynb`, Secciones 1 y 2. Fecha: 22 de noviem
 ## Decisiones
 | Decisión | Alternativas | Por qué |
 |---|---|---|
-| Métrica principal: F1 de `Fake`; macro-F1 como complementaria | Macro-F1 como principal (conclusión del EDA anterior) | Es la métrica del ranking oficial ("We used the F1 over the fake class to rank participants", overview p. 228) y la de la propuesta |
+| Métrica principal: F1 de `Fake`; macro-F1 como complementaria | Macro-F1 como principal | Es la métrica del ranking oficial ("We used the F1 over the fake class to rank participants", overview p. 228) y la de la propuesta |
 | No comparar macro-F1 con la tabla oficial | Usar la columna `Fmacro` del overview | Esa columna es idéntica a la F1 de fake en los 24 sistemas: no es una macro-F1 |
 | Meta: superar BoW + SVM (.7217); acercarse a BETO (.7321) | Meta = ganador (.7666) | El ganador usó muestras de test de forma transductiva y HAHA (2.º) usó fuente y tema; nosotros solo usamos titular y texto |
 | Solo `Headline` y `Text` como entrada | Usar fuente y tema como HAHA | La fuente es un atajo (V de Cramér = 0.996 en train) que no generaliza; HAHA cae de .7548 a .6975 sin metadatos |

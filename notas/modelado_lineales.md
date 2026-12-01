@@ -30,7 +30,7 @@ Notebook: `03-modelos_lineales.ipynb` (≈ 18 min de ejecución en 4 núcleos). 
 - Ni χ² ni el bloque de estilo mejoran la media; el estilo reduce la sd de 0.093 a 0.049.
 
 ## Decisión que el equipo debe validar
-⚠️ **Se revisó la regla de selección después de ver la CV (antes del test).** La regla original (un error estándar; menos atributos) elegía SVM + χ² con 0.702, por debajo de la réplica BoW. La regla revisada exige superar a la réplica BoW, prefiere procesos sin χ² ni estilo, luego LR y luego menos atributos. Las configuraciones de ambas reglas y la de mejor media quedan en `seleccion_lineal.json`; el test se reportará para todas, con la elegida como principal.
+*Nota:* Se revisó la regla de selección después de ver la CV (antes del test). La regla original (un error estándar; menos atributos) elegía SVM + χ² con 0.702, por debajo de la réplica BoW. La regla revisada exige superar a la réplica BoW, prefiere procesos sin χ² ni estilo, luego LR y luego menos atributos. Las configuraciones de ambas reglas y la de mejor media quedan en `seleccion_lineal.json`; el test se reportará para todas, con la elegida como principal.
 
 ## Limitaciones
 - La ventaja de la elegida sobre la réplica BoW en CV (0.023) es menor que la sd: no es una mejora demostrada.

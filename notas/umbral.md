@@ -25,9 +25,8 @@ Umbral 0.34 en el test: precisión de fake 0.684 (antes 0.839), exhaustividad 0.
 - **La CV anidada esperaba poco** (+0.014 ± 0.047; mejora en 3 de 5 folds). La ganancia en el test es mayor porque el test está corrido hacia *True* (solo el 56.6 % de las falsas pasa de 0.5, contra 69.8 % en CV) y bajar el umbral compensa ese corrimiento.
 - **Falsas largas:** Q4 pasa de 24.2 % a 63.6 % detectadas. El costo cae en las verdaderas cortas: Q1 baja de 69.7 % a 39.4 % acertadas.
 
-## Decisiones que el equipo debe validar
-1. Reportar el umbral 0.34 como sistema aparte junto al principal (propuesta), o solo como análisis de sensibilidad.
-2. Qué umbral usa la API: `modelos/config_umbral.json` guarda el 0.34.
+## Decisión que el equipo debe validar
+Reportar el umbral 0.34 como sistema aparte junto al principal (propuesta), o solo como análisis de sensibilidad.
 
 ## Limitaciones
 - La decisión de probar el umbral vino de ver la baja exhaustividad en el test.

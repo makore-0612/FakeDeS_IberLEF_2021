@@ -432,7 +432,7 @@ def main():
     print(f'Modelo: {MODELO}; archivos: {PREFIJO}_*; embeddings de palabras congelados: {CONGELAR_EMBEDDINGS}', flush = True)
 
     if not torch.cuda.is_available():
-        sys.exit('No hay GPU con CUDA disponible; ver el plan B (Colab) en TAREA_STACKING_BETO.md')
+        sys.exit('No hay GPU con CUDA disponible; este script necesita una GPU NVIDIA con CUDA')
     dispositivo = torch.device('cuda')
     print(f'GPU: {torch.cuda.get_device_name(0)}; torch {torch.__version__}', flush = True)
 

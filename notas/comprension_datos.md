@@ -2,8 +2,8 @@
 
 Notebook: `01-analisis_exploratorio.ipynb`, Secciones 3 a 16. Fecha: 22 de noviembre de 2026. No se modificó ningún archivo de `data/`.
 
-## Qué se agregó al EDA existente
-Diccionario de datos con roles (3.4), verificación de archivos (3.5), reglas de validez (5.6), V de Cramér (8.4), Mann-Whitney con tamaño de efecto y Bonferroni (9.3, 10.3), atípicos de longitud (9.4), casi duplicados y pares (12), atípicos del texto (13), el medio dentro del texto (14) y el reporte por dimensiones de calidad (16). Se corrigió la errata "CRISM-DM" y se reorganizó el notebook con secciones numeradas.
+## Qué incluye el análisis
+Diccionario de datos con roles (3.4), verificación de archivos (3.5), reglas de validez (5.6), V de Cramér (8.4), Mann-Whitney con tamaño de efecto y Bonferroni (9.3, 10.3), atípicos de longitud (9.4), casi duplicados y pares (12), atípicos del texto (13), el medio dentro del texto (14) y el reporte por dimensiones de calidad (16).
 
 ## Números clave
 | Hallazgo | Cifra | Sección |
@@ -28,12 +28,7 @@ Diccionario de datos con roles (3.4), verificación de archivos (3.5), reglas de
 | Eliminar las 4 copias de train de noticias del test | Conservarlas, como hicieron los participantes | Fuga directa hacia la evaluación final |
 | Conservar textos largos y cortos | Eliminar atípicos por IQR | Los atípicos largos son casi todos verdaderas legítimas (51 de 55 en la 1.0) |
 | Enmascarar el medio (`<MEDIO>`) y comparar con y sin enmascarar | No hacer nada | La señal cambia de dirección entre versiones |
-| No usar `development` como única validación | Validar en development, como proponía el EDA anterior | Comparte el 90.5 % de sus fuentes con train |
-
-## Correcciones al EDA anterior
-- "Más exclamaciones e interrogaciones en las falsas de ambas versiones": tras Mann-Whitney y Bonferroni, las exclamaciones solo distinguen en la 2.0 y las interrogaciones en ninguna.
-- "Textos de test presentes en la versión 1.0: 0": era cierto para coincidencias exactas, pero hay 4 casi duplicados.
-- Vocabulario nuevo del test: 45.1 % (antes 44.5 %), por la versión de `stopwordsiso`.
+| No usar `development` como única validación | Validar en development | Comparte el 90.5 % de sus fuentes con train |
 
 ## Limitaciones
 - La identificación de publicaciones de redes es aproximada (por fuente).

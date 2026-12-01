@@ -15,7 +15,7 @@ Fecha de revisión: 22 de noviembre de 2026.
 ## Lo que dice el overview [10]
 
 - **Métrica:** "We used the F1 score over the fake class as the main evaluation measure" (p. 227) y "We used the F1 over the fake class to rank participants" (p. 228). Lo confirman YETI y CiTIUS en sus artículos.
-- ⚠️ **Inconsistencia en la tabla 4 del overview:** la columna `Fmacro` es idéntica a la columna `Fake` para los 24 sistemas (p. ej. GDUFS_DM: Fake .7666, True .7649, Fmacro .7666; el promedio real sería .7658). Por eso HAHA y zk15120170770 llaman "F1-macro" a su F1 de fake. **No usamos esa columna; si reportamos macro-F1, la calculamos nosotros y no la comparamos con la tabla.**
+- *Nota:* Inconsistencia en la tabla 4 del overview: la columna `Fmacro` es idéntica a la columna `Fake` para los 24 sistemas (p. ej. GDUFS_DM: Fake .7666, True .7649, Fmacro .7666; el promedio real sería .7658). Por eso HAHA y zk15120170770 llaman "F1-macro" a su F1 de fake. **No usamos esa columna; si reportamos macro-F1, la calculamos nosotros y no la comparamos con la tabla.**
 - **Baselines oficiales** (p. 227), los tres con preprocesamiento clásico (minúsculas, tokenización; quitar puntuación y números; lematización):
   - BoW + SVM lineal, todo el vocabulario, **conservando stopwords**: F1 fake .7217, F1 true .7359, exactitud .729.
   - 3-gramas de caracteres + SVM lineal, todo el vocabulario: F1 fake .7063, F1 true .6883, exactitud .6976.
@@ -46,7 +46,7 @@ Fecha de revisión: 22 de noviembre de 2026.
 
 **Lo que se repite en varios equipos:**
 1. **Dev es optimista y no predice el test.** CiTIUS: BERT pasa de .7655 en dev a .4719 en test. ForceNLP: MNB pasa de .7576 a .4928, y el orden entre modelos se invierte. HAHA reporta ≈ .90 en dev contra .75 en test. GDUF_DM: .8507 en dev contra .7666 en test. Esto respalda no usar `development` como único conjunto de validación (comparte el 90.5 % de sus fuentes con train, según el EDA).
-2. **Los metadatos de medio inflan el resultado.** La única comparación disponible es de HAHA: .7548 con metadatos frente a .6975 sin ellos. ⚠️ Cambian dos cosas a la vez (metadatos y stopwords), así que la diferencia de .057 no se atribuye solo a los metadatos.
+2. **Los metadatos de medio inflan el resultado.** La única comparación disponible es de HAHA: .7548 con metadatos frente a .6975 sin ellos. *Nota:* Cambian dos cosas a la vez (metadatos y stopwords), así que la diferencia de .057 no se atribuye solo a los metadatos.
 3. **Los métodos clásicos bien ajustados están cerca de los transformers.** El baseline de caracteres (.7062) supera a la mitad de los sistemas con transformer que leímos (TSIA .6860, YETI .6316 y el BERT de CiTIUS .4719).
 4. **Textos largos:** GDUF_DM midió que el 41 % de las noticias de train + dev supera los 512 tokens de BETO; por eso usó cabeza + cola.
 
@@ -62,7 +62,7 @@ Fecha de revisión: 22 de noviembre de 2026.
 | 2 | Conservar las stopwords; no quitarlas sin probarlo | HAHA (quitarlas bajó el desempeño en dev) | Fase 6 |
 | 3 | Titular y texto en bloques separados frente a concatenados | GDUF_DM concatena; prompt, riesgo 7 | Fase 6 |
 | 4 | *Stacking* de lineales sin metadatos | HAHA | Fase 7 (si sobra tiempo) |
-| 5 | Truncado cabeza + cola para BETO | GDUF_DM; Sun et al. (2019) | Solo planeado (`notas/siguientes_pasos.md`) |
+| 5 | Truncado cabeza + cola para BETO | GDUF_DM; Sun et al. (2019) | Aplicado en `beto_entrenar.py` |
 | 6 | Medir la brecha entre CV agrupado y folds aleatorios como diagnóstico del atajo por medio | CiTIUS, ForceNLP (brecha dev–test); Kiesel et al. (2019) | Fase 5 y Fase 8 |
 
 ## Resultados publicados como referencia externa

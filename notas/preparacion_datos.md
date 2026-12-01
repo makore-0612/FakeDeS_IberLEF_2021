@@ -10,7 +10,7 @@ Notebook: `02-preparacion_datos.ipynb`. Fecha: 22 de noviembre de 2026. Los `.xl
 | `data/processed/lexico_medios.csv` | 235 candidatos a nombre de medio; 222 incluidos |
 | `resultados/folds.csv` | Fold de cada noticia (agrupado por fuente y aleatorio), semilla 42 |
 | `resultados/preparacion_bitacora.csv` | Bitácora de calidad |
-| `utils_fakedes.py` | `preparar_noticia` y `rasgos_estilo`: la misma preparación para el modelado, la evaluación y la API |
+| `utils_fakedes.py` | `preparar_noticia` y `rasgos_estilo`: la misma preparación para el modelado y la evaluación |
 
 ## Tamaño antes y después
 | | Antes | Después |
