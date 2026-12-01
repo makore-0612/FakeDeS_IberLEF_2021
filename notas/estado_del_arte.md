@@ -58,7 +58,7 @@ Fecha de revisión: 22 de noviembre de 2026.
 
 | # | Idea | Origen | Fase donde se prueba |
 |---|---|---|---|
-| 1 | TF-IDF de caracteres (`char_wb` 2–5 o 3–5) como representación principal, en bloque aparte del de palabras | Baseline oficial, ForceNLP | Fase 6 (`modelos_lineales.ipynb`) |
+| 1 | TF-IDF de caracteres (`char_wb` 2–5 o 3–5) como representación principal, en bloque aparte del de palabras | Baseline oficial, ForceNLP | Fase 6 (`03-modelos_lineales.ipynb`) |
 | 2 | Conservar las stopwords; no quitarlas sin probarlo | HAHA (quitarlas bajó el desempeño en dev) | Fase 6 |
 | 3 | Titular y texto en bloques separados frente a concatenados | GDUF_DM concatena; prompt, riesgo 7 | Fase 6 |
 | 4 | *Stacking* de lineales sin metadatos | HAHA | Fase 7 (si sobra tiempo) |

@@ -1,6 +1,6 @@
 # Modelado: modelos lineales (CRISP-DM, fase 4)
 
-Notebook: `modelos_lineales.ipynb` (≈ 18 min de ejecución en 4 núcleos). Fecha: 22 de noviembre de 2026. **No se cargó el test.**
+Notebook: `03-modelos_lineales.ipynb` (≈ 18 min de ejecución en 4 núcleos). Fecha: 22 de noviembre de 2026. **No se cargó el test.**
 
 ## Qué se hizo
 - Baselines: clase mayoritaria, aleatoria estratificada y réplicas aproximadas de los baselines oficiales (BoW + SVM; 3-gramas de caracteres + SVM).

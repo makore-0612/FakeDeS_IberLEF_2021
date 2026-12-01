@@ -4,7 +4,7 @@ Prueba de contaminación de los transformers preentrenados (BETO, BERTIN y XLM-R
 Idea: si un modelo vio un texto durante su preentrenamiento, adivina sus palabras tapadas mejor de lo normal.
 A cada modelo preentrenado (sin ajuste fino) se le tapa el 15 % de los tokens de cada noticia (mismo truncado
 cabeza + cola que en el entrenamiento) y se mide la pérdida y el acierto top-1 en esos tokens.
-Después, en ensamble_beto.ipynb, se comparan grupos de noticias (El Ruinaversal, otras falsas, verdaderas y test).
+Después, en 09-ensamble_beto.ipynb, se comparan grupos de noticias (El Ruinaversal, otras falsas, verdaderas y test).
 
 No usa etiquetas del test: del test solo lee id_unico y texto_sin_medio. Escribe resultados/contaminacion_mlm.csv.
 

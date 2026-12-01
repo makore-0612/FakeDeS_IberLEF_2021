@@ -1,6 +1,6 @@
 # Comprensión de los datos (CRISP-DM, fase 2)
 
-Notebook: `analisis_exploratorio.ipynb`, Secciones 3 a 16. Fecha: 22 de noviembre de 2026. No se modificó ningún archivo de `data/`.
+Notebook: `01-analisis_exploratorio.ipynb`, Secciones 3 a 16. Fecha: 22 de noviembre de 2026. No se modificó ningún archivo de `data/`.
 
 ## Qué se agregó al EDA existente
 Diccionario de datos con roles (3.4), verificación de archivos (3.5), reglas de validez (5.6), V de Cramér (8.4), Mann-Whitney con tamaño de efecto y Bonferroni (9.3, 10.3), atípicos de longitud (9.4), casi duplicados y pares (12), atípicos del texto (13), el medio dentro del texto (14) y el reporte por dimensiones de calidad (16). Se corrigió la errata "CRISM-DM" y se reorganizó el notebook con secciones numeradas.
@@ -21,7 +21,7 @@ Diccionario de datos con roles (3.4), verificación de archivos (3.5), reglas de
 | Falsas de test con fuente verificador o red social | 117 de 286 | 13.2 |
 | Marca del medio en el texto, v1.0 (verdaderas / falsas) | 18.9 % / 7.7 %; en la 2.0, 10.8 % / 14.3 % | 14 |
 
-## Decisiones (se aplican en `preparacion_datos.ipynb`)
+## Decisiones (se aplican en `02-preparacion_datos.ipynb`)
 | Decisión | Alternativas descartadas | Por qué |
 |---|---|---|
 | Folds agrupados solo por fuente normalizada | Fuente + par; sin agrupar | Fuente + par une el 86.1 % en un grupo; sin agrupar, el modelo mide el reconocimiento del medio |

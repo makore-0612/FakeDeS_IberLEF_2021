@@ -1,12 +1,12 @@
 # Ajuste del umbral de decisión (sistema aparte)
 
-Notebook: `umbral.ipynb` (≈ 1.5 min). Fecha: 26 de noviembre de 2026. Paso 1 de `notas/siguientes_pasos.md`. El test se cargó **una sola vez**, al final; como ya se había visto en `evaluacion.ipynb`, el resultado es un **sistema aparte** y el principal no cambia.
+Notebook: `06-umbral.ipynb` (≈ 1.5 min). Fecha: 26 de noviembre de 2026. Paso 1 de `notas/siguientes_pasos.md`. El test se cargó **una sola vez**, al final; como ya se había visto en `05-evaluacion.ipynb`, el resultado es un **sistema aparte** y el principal no cambia.
 
 ## Qué se hizo
 - Probabilidades de *fake* fuera de fold del principal (CV agrupada por fuente). Con el umbral 0.5 se reproducen las 5 F1 por fold guardadas (media 0.7298).
 - Rejilla de umbrales de 0.20 a 0.80 de 0.01 en 0.01. Regla fijada antes: mayor F1 de fake media entre folds; en empate, el más cercano a 0.5.
 - CV anidada: el umbral se elige con CV interna sobre 4 folds y se mide en el quinto.
-- Aplicación única en el test con los mismos 1,000 remuestreos bootstrap de `evaluacion.ipynb`.
+- Aplicación única en el test con los mismos 1,000 remuestreos bootstrap de `05-evaluacion.ipynb`.
 
 ## Resultados (F1 de fake)
 | Sistema | CV agrupada | CV anidada | Test | IC95 test |

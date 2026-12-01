@@ -4,14 +4,14 @@ LIME de los tres finalistas (sistema 3, E3 y E4) sobre noticias del test, de pun
 LIME explica una predicción quitando palabras de la noticia al azar y viendo cómo cambia la probabilidad final.
 Para eso hay que pasar cada texto perturbado por todas las bases con peso y luego por el meta-modelo. Como el proyecto
 no guarda pesos de modelos, este script reentrena las bases con las 961 noticias (igual que para el test en
-ensamble_beto.ipynb), predice los textos perturbados y descarta los modelos. No guarda pesos.
+09-ensamble_beto.ipynb), predice los textos perturbados y descarta los modelos. No guarda pesos.
 
 Noticias explicadas (regla fija, sobre el test): una falsa detectada por los tres finalistas, una falsa larga detectada
 por los tres, una falsa que E4 rescata y el sistema 3 no, una falsa que ninguno detecta, una verdadera que los tres
 marcan como falsa y una verdadera que los tres aciertan. E3 y E4 tienen la misma probabilidad (E4 solo cambia el
 umbral), así que comparten la explicación.
 
-Lee resultados/finalistas_entradas.csv y resultados/finalistas_meta.json (de ensamble_beto.ipynb).
+Lee resultados/finalistas_entradas.csv y resultados/finalistas_meta.json (de 09-ensamble_beto.ipynb).
 Escribe resultados/finalistas_lime.csv, finalistas_lime_resumen.csv y finalistas_lime_verificacion.csv.
 
 Uso (con el entorno fakedes activado, desde la carpeta del repo; necesita GPU):

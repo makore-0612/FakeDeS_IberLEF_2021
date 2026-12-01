@@ -1,6 +1,6 @@
 # Modelado: árboles sobre rasgos de estilo (CRISP-DM, fase 4)
 
-Notebook: `modelo_arboles.ipynb` (≈ 5 min). Fecha: 22 de noviembre de 2026. No se cargó el test.
+Notebook: `04-modelo_arboles.ipynb` (≈ 5 min). Fecha: 22 de noviembre de 2026. No se cargó el test.
 
 ## Resultados (F1 de fake, CV agrupada)
 | Sistema | F1 fake |

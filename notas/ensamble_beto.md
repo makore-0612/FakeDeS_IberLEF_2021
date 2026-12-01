@@ -1,6 +1,6 @@
 # Ensamble con BETO: stacking con meta-modelos LR y MLP (sistema aparte)
 
-Notebooks: `beto_resultados.ipynb` y `ensamble_beto.ipynb` (≈ 75 min; el álgebra lineal corre en un solo hilo para que la MLP sea reproducible). Entrenamiento: `beto_entrenar.py` (≈ 75 min de GPU para BETO, 68 para BERTIN y 70 para XLM-RoBERTa). Fecha: 26–27 de noviembre de 2026. Pasos 3 y 4 de `notas/siguientes_pasos.md`. Teoría: Alegre Ventura (2026), *Métodos de ensamble*, láminas 4 y 20–24. El test se usó solo para reportar. Paquetes nuevos en `requirements_beto.txt` (`torch==2.11.0` con CUDA 12.8, `transformers==5.24.1`, `accelerate==1.16.0`, `sentencepiece==0.2.3`), no en `environment.yml`. Las Secciones 10 a 13 del notebook son **exploratorias**: se propusieron después de ver el test (ver al final).
+Notebooks: `08-beto_resultados.ipynb` y `09-ensamble_beto.ipynb` (≈ 75 min; el álgebra lineal corre en un solo hilo para que la MLP sea reproducible). Entrenamiento: `beto_entrenar.py` (≈ 75 min de GPU para BETO, 68 para BERTIN y 70 para XLM-RoBERTa). Fecha: 26–27 de noviembre de 2026. Pasos 3 y 4 de `notas/siguientes_pasos.md`. Teoría: Alegre Ventura (2026), *Métodos de ensamble*, láminas 4 y 20–24. El test se usó solo para reportar. Paquetes nuevos en `requirements_beto.txt` (`torch==2.11.0` con CUDA 12.8, `transformers==5.24.1`, `accelerate==1.16.0`, `sentencepiece==0.2.3`), no en `environment.yml`. Las Secciones 10 a 13 del notebook son **exploratorias**: se propusieron después de ver el test (ver al final).
 
 ## Qué se hizo
 - **BETO** (`dccuchile/bert-base-spanish-wwm-uncased`) con ajuste fino:
@@ -19,7 +19,7 @@ Notebooks: `beto_resultados.ipynb` y `ensamble_beto.ipynb` (≈ 75 min; el álge
 - **Meta-modelo MLP:** *grid* de 4 arquitecturas × 5 `alpha`, `lbfgs`, 5 semillas promediadas y regla de un SE.
 - **Estimación con esquema B:** para cada fold externo, el meta-modelo (incluido su *grid*) se entrena solo con el *out-of-fold* de los otros 4. Se aplicó también al stacking viejo, para comparar.
 - **Exploratorio:** FT-Transformer como meta-modelo, en PyTorch puro y en CPU. *Grid* de 8 combinaciones, 5 semillas.
-- **Dónde corre cada cosa:** BETO en la GPU (RTX 3050 Ti de 4 GB; usó 2.09 GB como máximo). LR, RF, MLP, XGBoost y el FT-Transformer en CPU: scikit-learn no usa GPU, los meta-modelos son diminutos y XGBoost se dejó igual que en `ensamble_stacking.ipynb`. Cuando la CPU estaba ocupada, BETO pasó de ≈ 3.3 a ≈ 4.3 min por entrenamiento, sin cambiar sus resultados.
+- **Dónde corre cada cosa:** BETO en la GPU (RTX 3050 Ti de 4 GB; usó 2.09 GB como máximo). LR, RF, MLP, XGBoost y el FT-Transformer en CPU: scikit-learn no usa GPU, los meta-modelos son diminutos y XGBoost se dejó igual que en `07-ensamble_stacking.ipynb`. Cuando la CPU estaba ocupada, BETO pasó de ≈ 3.3 a ≈ 4.3 min por entrenamiento, sin cambiar sus resultados.
 
 ## Resultados (F1 de fake)
 | Sistema | CV (esquema B para los meta-modelos) | Test | IC95 test |
@@ -86,7 +86,7 @@ Resultado positivo moderado: con una base que lee la noticia de otra forma, el s
 - El orden entre sistemas cambia entre CV y test; con 572 noticias no se separan stackings que difieran ±0.02.
 - **Incidentes de ejecución:**
   - Durante el entrenamiento de BETO se presionó el botón de encendido y la laptop se apagó con 13 de 18 piezas listas. El script se relanzó y saltó las piezas existentes; cada pieza fija su semilla, así que el resultado no cambia.
-  - La primera corrida de `ensamble_beto.ipynb` se detuvo a la mitad para apagar la laptop, después de cargar el test. Se volvió a correr completa sin cambiar el código. Ninguna decisión se tomó viendo el test.
+  - La primera corrida de `09-ensamble_beto.ipynb` se detuvo a la mitad para apagar la laptop, después de cargar el test. Se volvió a correr completa sin cambiar el código. Ninguna decisión se tomó viendo el test.
 - No se revisó si el test tiene sátira, para no usar el test con fines de decisión.
 - Las exploraciones (Secciones 10 a 13) se propusieron después de ver el test, y algunas cifras del test salieron en pantalla al depurarlas con copias de prueba. Por eso son exploratorias.
 - BERTIN tiene contaminación de estilo (conocía los sitios del corpus por su preentrenamiento): su CV no es comparable con la de BETO y la LR.
@@ -94,7 +94,7 @@ Resultado positivo moderado: con una base que lee la noticia de otra forma, el s
 - La MLP (sistemas 5 y 7) variaba ≈ 0.002 de F1 en CV entre corridas por el álgebra lineal multihilo. Se resolvió fijando el álgebra lineal (BLAS) a un hilo en el notebook: ahora da siempre lo mismo.
 - MarIA (`PlanTL-GOB-ES/roberta-base-bne`) ya no tenía pesos públicos el 27-nov; se usaron BERTIN y XLM-RoBERTa en su lugar.
 
-## Exploraciones (Secciones 10 a 13 de `ensamble_beto.ipynb`, 27-nov)
+## Exploraciones (Secciones 10 a 13 de `09-ensamble_beto.ipynb`, 27-nov)
 Propuestas por el equipo **después** de ver los resultados del test de la Sección 7. Todas están etiquetadas como exploratorias y ninguna es candidata a sistema final. Lo nuevo de las Secciones 11 a 13 se aplicó al test en una sola pasada (Sección 13.1).
 
 | Exploración | CV | Test | IC95 test | Comentario |
@@ -124,8 +124,8 @@ Propuestas por el equipo **después** de ver los resultados del test de la Secci
 
 **Decisión que no cambia:** el sistema que se elegiría con la CV de los sistemas fijados sigue siendo el **3**. E4 es el mejor exploratorio en el test (0.7550), pero se diseñó después de ver el test y no se distingue del sistema 3 ni del umbral 0.34.
 
-## Los tres finalistas (`finalistas.ipynb`, 27-nov)
-Por decisión del equipo se documentan a fondo tres finalistas: el **sistema 3** (elegido por el protocolo), **E3** y **E4** (los mejores en CV, diseñados después de ver el test). `finalistas.ipynb` trae métricas en CV y test, matrices de confusión, pérdidas de entrenamiento, búsqueda de `C`, pesos, curva del umbral, SHAP exacto por base y LIME por palabra (`finalistas_lime.py`, en GPU).
+## Los tres finalistas (`10-finalistas.ipynb`, 27-nov)
+Por decisión del equipo se documentan a fondo tres finalistas: el **sistema 3** (elegido por el protocolo), **E3** y **E4** (los mejores en CV, diseñados después de ver el test). `10-finalistas.ipynb` trae métricas en CV y test, matrices de confusión, pérdidas de entrenamiento, búsqueda de `C`, pesos, curva del umbral, SHAP exacto por base y LIME por palabra (`finalistas_lime.py`, en GPU).
 
 | | Sistema 3 | E3 | E4 |
 |---|---|---|---|
@@ -148,11 +148,11 @@ Por decisión del equipo se documentan a fondo tres finalistas: el **sistema 3**
 | `beto_oof.csv` 961 filas, `beto_test.csv` 572, ids coinciden, sin NaN | ✅ |
 | `beto_entrenar.py` solo lee `id_unico` y `texto_sin_medio` del test | ✅ |
 | BETO en CV ≥ 0.60 / semillas ≤ 0.10 por fold | ✅ 0.6559 / ⚠️ 0.4596 en el fold de la sátira (revisado y aceptado) |
-| Cifras del texto contra las salidas (script) | ✅ 219 cifras en `ensamble_beto.ipynb`, 15 en `beto_resultados.ipynb` y 139 en esta nota, todas con respaldo (`_generadores/revisar_cifras.py`, fuera del repo) |
-| Notebooks corren de principio a fin con `nbconvert --execute` | ✅ (`ensamble_beto.ipynb` en 75 min; `beto_resultados.ipynb` en segundos; `finalistas.ipynb` en ≈ 1 min) |
+| Cifras del texto contra las salidas (script) | ✅ 219 cifras en `09-ensamble_beto.ipynb`, 15 en `08-beto_resultados.ipynb` y 139 en esta nota, todas con respaldo (`_generadores/revisar_cifras.py`, fuera del repo) |
+| Notebooks corren de principio a fin con `nbconvert --execute` | ✅ (`09-ensamble_beto.ipynb` en 75 min; `08-beto_resultados.ipynb` en segundos; `10-finalistas.ipynb` en ≈ 1 min) |
 
 ## Salidas
-`beto_entrenar.py` (ahora acepta `--modelo`, `--prefijo` y `--congelar_embeddings`), `beto_embeddings.py`, `finalistas_lime.py`, `finalistas.ipynb`, `resumen_proyecto.ipynb`, `contaminacion_mlm.py`, `contaminacion_busqueda.py`, `requirements_beto.txt`, `beto_resultados.ipynb`, `ensamble_beto.ipynb`.
+`beto_entrenar.py` (ahora acepta `--modelo`, `--prefijo` y `--congelar_embeddings`), `beto_embeddings.py`, `finalistas_lime.py`, `10-finalistas.ipynb`, `11-resumen_proyecto.ipynb`, `contaminacion_mlm.py`, `contaminacion_busqueda.py`, `requirements_beto.txt`, `08-beto_resultados.ipynb`, `09-ensamble_beto.ipynb`.
 
 Resultados:
 - de BETO: `resultados/beto_oof.csv`, `beto_test.csv`, `beto_log.csv`, `beto_parciales/` (18 piezas) y `beto_corrida.log`;

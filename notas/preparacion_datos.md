@@ -1,12 +1,12 @@
 # Preparación de los datos (CRISP-DM, fase 3)
 
-Notebook: `preparacion_datos.ipynb`. Fecha: 22 de noviembre de 2026. Los `.xlsx` de `data/` no se modificaron.
+Notebook: `02-preparacion_datos.ipynb`. Fecha: 22 de noviembre de 2026. Los `.xlsx` de `data/` no se modificaron.
 
 ## Salidas
 | Archivo | Contenido |
 |---|---|
 | `data/processed/corpus.parquet` | 961 noticias de train + development preparadas, con `fold_grupo` y `fold_aleatorio` |
-| `data/processed/test.parquet` | 572 noticias de test preparadas (**solo** para `evaluacion.ipynb`) |
+| `data/processed/test.parquet` | 572 noticias de test preparadas (**solo** para `05-evaluacion.ipynb`) |
 | `data/processed/lexico_medios.csv` | 235 candidatos a nombre de medio; 222 incluidos |
 | `resultados/folds.csv` | Fold de cada noticia (agrupado por fuente y aleatorio), semilla 42 |
 | `resultados/preparacion_bitacora.csv` | Bitácora de calidad |

@@ -1,6 +1,6 @@
 # Evaluación en el test (CRISP-DM, fase 5)
 
-Notebook: `evaluacion.ipynb` (único que carga el test). Fecha: 22 de noviembre de 2026. Se evaluó **una sola vez** cada sistema fijado antes de abrir el test.
+Notebook: `05-evaluacion.ipynb` (único que carga el test). Fecha: 22 de noviembre de 2026. Se evaluó **una sola vez** cada sistema fijado antes de abrir el test.
 
 ## Resultados (F1 de fake en el test; misma partición y métrica que la tabla oficial)
 | Sistema | CV | Test | IC95 (bootstrap, 1,000) |

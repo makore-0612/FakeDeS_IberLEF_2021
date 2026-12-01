@@ -1,6 +1,6 @@
 # Comprensión del negocio (CRISP-DM, fase 1)
 
-Notebook: `analisis_exploratorio.ipynb`, Secciones 1 y 2. Fecha: 22 de noviembre de 2026.
+Notebook: `01-analisis_exploratorio.ipynb`, Secciones 1 y 2. Fecha: 22 de noviembre de 2026.
 
 ## Qué se hizo
 - Objetivos del negocio, evaluación de la situación (recursos, requisitos, supuestos, restricciones, riesgos, costos), objetivos de minería y plan, siguiendo las tareas de CRISP-DM de la sesión 1 del curso.
@@ -17,4 +17,4 @@ Notebook: `analisis_exploratorio.ipynb`, Secciones 1 y 2. Fecha: 22 de noviembre
 
 ## Limitaciones
 - No hay acuerdo entre anotadores publicado: la exactitud de las etiquetas no es evaluable.
-- La propuesta dice que el conjunto de evaluación solo trae id, titular y texto; `test.xlsx` sí trae etiquetas. Por eso solo `evaluacion.ipynb` lo carga.
+- La propuesta dice que el conjunto de evaluación solo trae id, titular y texto; `test.xlsx` sí trae etiquetas. Por eso solo `05-evaluacion.ipynb` lo carga.

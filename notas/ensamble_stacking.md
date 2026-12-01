@@ -1,6 +1,6 @@
 # Ensamble: XGBoost y stacking (sistema aparte)
 
-Notebook: `ensamble_stacking.ipynb` (≈ 5 min con 2 núcleos). Fecha: 26 de noviembre de 2026. Paso 4 de `notas/siguientes_pasos.md` (sin BETO). Teoría: Alegre Ventura (2026), *Métodos de ensamble*, láminas 4, 14–24. El test se cargó **una sola vez**, al final. Paquete nuevo: `xgboost==3.4.1` (agregado a `environment.yml`).
+Notebook: `07-ensamble_stacking.ipynb` (≈ 5 min con 2 núcleos). Fecha: 26 de noviembre de 2026. Paso 4 de `notas/siguientes_pasos.md` (sin BETO). Teoría: Alegre Ventura (2026), *Métodos de ensamble*, láminas 4, 14–24. El test se cargó **una sola vez**, al final. Paquete nuevo: `xgboost==3.4.1` (agregado a `environment.yml`).
 
 ## Qué se hizo
 - **XGBoost** con `GridSearchCV` sobre los 5 folds agrupados (`PredefinedSplit` con `fold_grupo`): 3 representaciones (estilo, palabras, palabras + estilo) × profundidad {2, 4} × learning rate {0.05, 0.1} × árboles {200, 500} = 24 combinaciones. Regla de un SE con preferencia por la simplicidad.
