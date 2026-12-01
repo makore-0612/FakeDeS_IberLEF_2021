@@ -23,8 +23,6 @@ Noviembre, 2026
 
 Presentamos un sistema para la tarea FakeDeS de IberLEF 2021, que consiste en clasificar noticias en español como verdaderas o falsas a partir de su texto, desarrollado conforme a la metodología CRISP-DM. Entrenamos con la versión 1.0 de *The Spanish Fake News Corpus* (noticias de medios mexicanos de 2018) y evaluamos sobre la versión 2.0 (noticias iberoamericanas de 2020 y 2021), con la F1 de la clase *Fake* como métrica principal. El análisis exploratorio mostró que la fuente casi determina la clase (V de Cramér de 0.996 en entrenamiento), por lo que validamos con particiones agrupadas por fuente y borramos del texto los nombres de medio. En una primera iteración, el sistema elegido por protocolo, una regresión logística sobre n-gramas de palabras y caracteres, obtuvo 0.730 en validación cruzada y 0.676 en prueba (IC95 [0.629, 0.722]), por debajo del baseline oficial BoW + SVM (0.7217). En una segunda iteración, posterior a la primera evaluación, ajustar el umbral de decisión a 0.34 llevó la F1 a 0.735 y un *stacking* de la regresión logística con BETO, a 0.736. Ambos sistemas empatan entre sí y ninguno supera al baseline oficial fuera de su intervalo de confianza. El modelo distingue sobre todo registros de redacción (nota de prensa frente a texto informal) y su principal falla son las noticias falsas largas escritas como nota de prensa.
 
-El reporte completo, con todas las tablas y figuras, se entrega aparte. Este documento resume el proyecto y describe cómo reproducirlo.
-
 ---
 
 ## 1. Introducción
